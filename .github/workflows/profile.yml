@@ -1,0 +1,51 @@
+# Refreshes the cards on the profile README every day: activity and
+# languages (scripts/generate.mjs) and the contribution snake.
+name: Profile cards
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/**, .github/workflows/profile.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Activity and language cards
+        run: node scripts/generate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-light.svg?color_snake=#8a6a50&color_dots=#efe9df,#cfc6b8,#c9a27e,#aa8970,#8a6a50
+            assets/snake-dark.svg?color_snake=#e8c49c&color_dots=#1f1c19,#4a443d,#8a6a50,#c9a27e,#e8c49c
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          git diff --cached --quiet && echo 'No changes' && exit 0
+          git commit -m 'Refresh profile cards'
+          git push

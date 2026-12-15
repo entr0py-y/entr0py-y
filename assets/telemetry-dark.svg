@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="260" viewBox="0 0 440 260" role="img" aria-label="GitHub activity for the last year">
+<title>GitHub activity for the last year</title>
+<style>
+  text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+  .ink { fill: #ece6dc; } .muted { fill: #8d857a; } .faint { fill: #4a443d; }
+  .accent { fill: #c9a27e; } .accent2 { fill: #e8c49c; } .good { fill: #9cc48a; }
+  @keyframes in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .row { animation: in .5s ease-out both; }
+</style>
+<rect x="0.5" y="0.5" width="439" height="259" rx="10" fill="#12110f" stroke="#2b2722"/>
+<text x="24" y="36" font-size="14" font-weight="700" class="accent">$ git log --shortstat</text>
+<text x="416" y="36" font-size="12" text-anchor="end" class="muted">@entr0py-y</text>
+<rect x="24" y="48" width="392" height="1" fill="#2b2722"/>
+<g class="row" style="animation-delay:0.1s">
+  <rect x="24" y="66" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="79" font-size="13" class="ink">commits (1y)</text>
+  <text x="416" y="79" font-size="13" text-anchor="end" font-weight="700" class="accent2">148</text>
+</g>
+<g class="row" style="animation-delay:0.17s">
+  <rect x="24" y="90" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="103" font-size="13" class="ink">contributions (1y)</text>
+  <text x="416" y="103" font-size="13" text-anchor="end" font-weight="700" class="good">163</text>
+</g>
+<g class="row" style="animation-delay:0.24000000000000002s">
+  <rect x="24" y="114" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="127" font-size="13" class="ink">public repos</text>
+  <text x="416" y="127" font-size="13" text-anchor="end" font-weight="700" class="ink">15</text>
+</g>
+<g class="row" style="animation-delay:0.31000000000000005s">
+  <rect x="24" y="138" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="151" font-size="13" class="ink">stars earned</text>
+  <text x="416" y="151" font-size="13" text-anchor="end" font-weight="700" class="accent">27</text>
+</g>
+<g class="row" style="animation-delay:0.38s">
+  <rect x="24" y="162" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="175" font-size="13" class="ink">pull requests</text>
+  <text x="416" y="175" font-size="13" text-anchor="end" font-weight="700" class="ink">0</text>
+</g>
+<g class="row" style="animation-delay:0.45000000000000007s">
+  <rect x="24" y="186" width="2" height="16" fill="#2b2722"/>
+  <text x="36" y="199" font-size="13" class="ink">streak (cur / max)</text>
+  <text x="416" y="199" font-size="13" text-anchor="end" font-weight="700" class="accent2">2d / 6d</text>
+</g>
+<text x="24" y="218" font-size="11" class="muted">28-day pulse</text>
+<rect x="24.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="38.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="52.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="66.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="80.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="94.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="108.0" y="228" width="11.0" height="10" rx="2" fill="#4a443d"/><rect x="122.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="136.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="150.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="164.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="178.0" y="228" width="11.0" height="10" rx="2" fill="#4a443d"/><rect x="192.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="206.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="220.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="234.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="248.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="262.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="276.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="290.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="304.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="318.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="332.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="346.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="360.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="374.0" y="228" width="11.0" height="10" rx="2" fill="#1f1c19"/><rect x="388.0" y="228" width="11.0" height="10" rx="2" fill="#e8c49c"/><rect x="402.0" y="228" width="11.0" height="10" rx="2" fill="#4a443d"/>
+</svg>
