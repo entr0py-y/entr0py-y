@@ -5,7 +5,7 @@
 //
 // Needs Node 20+ (built-in fetch). No dependencies.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const LOGIN = 'entr0py-y';
 const OUT = new URL('../assets/', import.meta.url);
@@ -273,4 +273,13 @@ for (const [mode, t] of Object.entries(THEMES)) {
   write(`telemetry-${mode}.svg`, telemetry(t, stats));
   write(`languages-${mode}.svg`, languages(t, stats));
 }
+// GitHub and browsers cache images by URL, so give every card a new version
+// in the README each run; otherwise visitors keep seeing the old picture.
+const readme = new URL('../README.md', import.meta.url);
+const version = new Date().toISOString().slice(0, 16).replace(/\D/g, '');
+writeFileSync(
+  readme,
+  readFileSync(readme, 'utf8').replace(/(assets\/[\w-]+\.svg)(\?v=\d+)?/g, `$1?v=${version}`)
+);
+
 console.log(`cards written · ${stats.commits} commits · ${stats.repos} repos · streak ${stats.streak.cur}/${stats.streak.max}`);
