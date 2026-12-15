@@ -10,28 +10,30 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 const LOGIN = 'entr0py-y';
 const OUT = new URL('../assets/', import.meta.url);
 
+// Colours taken from the profile picture: violet backdrop, warm skin tone,
+// ink-black hair and an off-white collar.
 const THEMES = {
   dark: {
-    bg: '#12110f',
-    border: '#2b2722',
-    ink: '#ece6dc',
-    muted: '#8d857a',
-    faint: '#4a443d',
-    accent: '#c9a27e',
-    accent2: '#e8c49c',
-    good: '#9cc48a',
-    empty: '#1f1c19',
+    bg: '#131117',
+    border: '#2c2735',
+    ink: '#ece8f3',
+    muted: '#8e86a0',
+    faint: '#463f55',
+    accent: '#9c87d0',
+    accent2: '#e8c3a5',
+    good: '#c9bce9',
+    empty: '#1d1a24',
   },
   light: {
-    bg: '#fbfaf7',
-    border: '#e4ddd1',
-    ink: '#161514',
-    muted: '#75706a',
-    faint: '#cfc6b8',
-    accent: '#8a6a50',
-    accent2: '#aa8970',
-    good: '#4f7d3a',
-    empty: '#efe9df',
+    bg: '#faf9fc',
+    border: '#e3deec',
+    ink: '#17151c',
+    muted: '#6f687d',
+    faint: '#cdc5db',
+    accent: '#5f4b94',
+    accent2: '#b07f5f',
+    good: '#5f4b94',
+    empty: '#eeeaf4',
   },
 };
 
@@ -57,25 +59,27 @@ ${body}
 
 // ── Header ────────────────────────────────────────────────────────────────
 
-// 5×7 pixel letters for the monogram.
+// 5×7 pixel letters for the wordmark.
 const GLYPHS = {
-  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-  J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
+  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
+  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
 };
 
-function monogram(t, x0, y0, px) {
+function wordmark(t, word, x0, y0, px) {
   const cells = [];
   let col = 0;
-  for (const ch of 'PJ') {
+  for (const ch of word) {
     GLYPHS[ch].forEach((row, r) =>
       [...row].forEach((on, c) => {
         if (on !== '1') return;
         const x = x0 + (col + c) * px;
         const y = y0 + r * px;
         const delay = ((col + c) * 0.06 + r * 0.03).toFixed(2);
-        const fill = (col + c + r) % 3 === 0 ? t.accent2 : t.accent;
+        const fill = (col + c + r) % 5 === 0 ? t.accent2 : t.accent;
         cells.push(
-          `<rect x="${x}" y="${y}" width="${px - 3}" height="${px - 3}" rx="2" fill="${fill}" style="animation: in .6s ease-out ${delay}s both"/>`
+          `<rect x="${x}" y="${y}" width="${px - 2}" height="${px - 2}" rx="1.5" fill="${fill}" style="animation: in .6s ease-out ${delay}s both"/>`
         );
       })
     );
@@ -84,32 +88,32 @@ function monogram(t, x0, y0, px) {
   // A faint dotted field behind the letters.
   const dots = [];
   for (let r = -1; r <= 7; r++)
-    for (let c = -1; c <= 11; c++)
+    for (let c = -1; c <= col - 1; c++)
       if ((r + c) % 2 === 0) dots.push(`<circle cx="${x0 + c * px + px / 2 - 1.5}" cy="${y0 + r * px + px / 2 - 1.5}" r="1" fill="${t.faint}"/>`);
   return dots.join('') + cells.join('');
 }
 
 function header(t) {
-  const W = 900;
+  const W = 1000;
   const H = 240;
   const lines = [
     ['role', 'CS Student · Android &amp; Embedded Systems Developer'],
-    ['now', 'Intern @ Exponent Solutions'],
+    ['now', 'Intern @ Skyjumper'],
     ['stack', 'Java · Kotlin · C/C++ · Python · TypeScript · ESP32'],
-    ['web', 'sylk.monster'],
+    ['portfolio', 'sylk.monster'],
   ];
-  const x = 330;
+  const x = 404;
   const rows = lines
     .map(
       ([k, v], i) => `<g class="row" style="animation-delay:${0.4 + i * 0.12}s">
-  <text x="${x}" y="${120 + i * 28}" font-size="15"><tspan class="accent" font-weight="700">${k.padEnd(6, ' ').replace(/ /g, '&#160;')}</tspan><tspan class="faint">:: </tspan><tspan class="${k === 'web' ? 'good' : 'ink'}">${v}</tspan></text>
+  <text x="${x}" y="${120 + i * 28}" font-size="15"><tspan class="accent" font-weight="700">${k.padEnd(10, ' ').replace(/ /g, '&#160;')}</tspan><tspan class="faint">:: </tspan><tspan class="${k === 'portfolio' ? 'accent2' : 'ink'}">${v}</tspan></text>
 </g>`
     )
     .join('\n');
-  const body = `${monogram(t, 48, 54, 20)}
+  const body = `${wordmark(t, 'SYLK', 42, 72, 14)}
 <text x="${x}" y="72" font-size="22" font-weight="700" class="ink row">Pushkar Jha <tspan class="muted" font-size="15" font-weight="400">@${LOGIN}</tspan></text>
 ${rows}`;
-  return card(t, W, H, body, 'Pushkar Jha — CS student, Android and embedded systems developer');
+  return card(t, W, H, body, 'Pushkar Jha, CS student and Android and embedded systems developer');
 }
 
 // ── GitHub data ───────────────────────────────────────────────────────────
