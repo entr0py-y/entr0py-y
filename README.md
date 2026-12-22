@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=202612211027">
-  <img alt="Pushkar Jha, CS student and Android and embedded systems developer" src="assets/header-light.svg?v=202612211027" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=202612221006">
+  <img alt="Pushkar Jha, CS student and Android and embedded systems developer" src="assets/header-light.svg?v=202612221006" width="100%">
 </picture>
 
 ### About
@@ -16,12 +16,12 @@ I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GG
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=202612211027">
-    <img alt="GitHub activity for the last year" src="assets/telemetry-light.svg?v=202612211027" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=202612221006">
+    <img alt="GitHub activity for the last year" src="assets/telemetry-light.svg?v=202612221006" width="49%">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=202612211027">
-    <img alt="Top languages across public repositories" src="assets/languages-light.svg?v=202612211027" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=202612221006">
+    <img alt="Top languages across public repositories" src="assets/languages-light.svg?v=202612221006" width="49%">
   </picture>
 </p>
 
@@ -29,8 +29,8 @@ I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GG
 <summary>Contribution snake</summary>
 <br>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=202612211027">
-  <img alt="Contribution graph eaten by a snake" src="assets/snake-light.svg?v=202612211027" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=202612221006">
+  <img alt="Contribution graph eaten by a snake" src="assets/snake-light.svg?v=202612221006" width="100%">
 </picture>
 </details>
 
