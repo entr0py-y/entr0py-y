@@ -14,22 +14,22 @@
 <g class="row" style="animation-delay:0.1s">
   <rect x="24" y="66" width="2" height="16" fill="#e3deec"/>
   <text x="36" y="79" font-size="13" class="ink">commits (1y)</text>
-  <text x="416" y="79" font-size="13" text-anchor="end" font-weight="700" class="accent2">580</text>
+  <text x="416" y="79" font-size="13" text-anchor="end" font-weight="700" class="accent2">619</text>
 </g>
 <g class="row" style="animation-delay:0.17s">
   <rect x="24" y="90" width="2" height="16" fill="#e3deec"/>
   <text x="36" y="103" font-size="13" class="ink">contributions (1y)</text>
-  <text x="416" y="103" font-size="13" text-anchor="end" font-weight="700" class="good">595</text>
+  <text x="416" y="103" font-size="13" text-anchor="end" font-weight="700" class="good">635</text>
 </g>
 <g class="row" style="animation-delay:0.24000000000000002s">
   <rect x="24" y="114" width="2" height="16" fill="#e3deec"/>
   <text x="36" y="127" font-size="13" class="ink">public repos</text>
-  <text x="416" y="127" font-size="13" text-anchor="end" font-weight="700" class="ink">15</text>
+  <text x="416" y="127" font-size="13" text-anchor="end" font-weight="700" class="ink">16</text>
 </g>
 <g class="row" style="animation-delay:0.31000000000000005s">
   <rect x="24" y="138" width="2" height="16" fill="#e3deec"/>
   <text x="36" y="151" font-size="13" class="ink">stars earned</text>
-  <text x="416" y="151" font-size="13" text-anchor="end" font-weight="700" class="accent">25</text>
+  <text x="416" y="151" font-size="13" text-anchor="end" font-weight="700" class="accent">26</text>
 </g>
 <g class="row" style="animation-delay:0.38s">
   <rect x="24" y="162" width="2" height="16" fill="#e3deec"/>
@@ -39,8 +39,8 @@
 <g class="row" style="animation-delay:0.45000000000000007s">
   <rect x="24" y="186" width="2" height="16" fill="#e3deec"/>
   <text x="36" y="199" font-size="13" class="ink">streak (cur / max)</text>
-  <text x="416" y="199" font-size="13" text-anchor="end" font-weight="700" class="accent2">1d / 6d</text>
+  <text x="416" y="199" font-size="13" text-anchor="end" font-weight="700" class="accent2">2d / 6d</text>
 </g>
 <text x="24" y="218" font-size="11" class="muted">28-day pulse</text>
-<rect x="24.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="38.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="52.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="66.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="80.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="94.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="108.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="122.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="136.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="150.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="164.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="178.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="192.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="206.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="220.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="234.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="248.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="262.0" y="228" width="11.0" height="10" rx="2" fill="#b07f5f"/><rect x="276.0" y="228" width="11.0" height="10" rx="2" fill="#5f4b94"/><rect x="290.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="304.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="318.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="332.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="346.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="360.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="374.0" y="228" width="11.0" height="10" rx="2" fill="#5f4b94"/><rect x="388.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="402.0" y="228" width="11.0" height="10" rx="2" fill="#5f4b94"/>
+<rect x="24.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="38.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="52.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="66.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="80.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="94.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="108.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="122.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="136.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="150.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="164.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="178.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="192.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="206.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="220.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="234.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="248.0" y="228" width="11.0" height="10" rx="2" fill="#b07f5f"/><rect x="262.0" y="228" width="11.0" height="10" rx="2" fill="#5f4b94"/><rect x="276.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="290.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="304.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="318.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="332.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="346.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/><rect x="360.0" y="228" width="11.0" height="10" rx="2" fill="#5f4b94"/><rect x="374.0" y="228" width="11.0" height="10" rx="2" fill="#eeeaf4"/><rect x="388.0" y="228" width="11.0" height="10" rx="2" fill="#b07f5f"/><rect x="402.0" y="228" width="11.0" height="10" rx="2" fill="#cdc5db"/>
 </svg>
