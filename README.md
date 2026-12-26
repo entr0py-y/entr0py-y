@@ -29,13 +29,6 @@ I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GG
 </p>
 
 <p align="center">
-  Code:
-  <a href="https://github.com/entr0py-y/HalCam">HalCam</a> ·
-  <a href="https://github.com/entr0py-y/copify">Copify</a> ·
-  <a href="https://github.com/entr0py-y/VisionAI">Vision-Aid</a> (<a href="https://github.com/entr0py-y/VisionAIApp">app</a>)
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg?v=202612261037">
     <img alt="" src="assets/divider-light.svg?v=202612261037" width="100%">
