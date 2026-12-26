@@ -41,8 +41,10 @@ const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberat
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function card(t, width, height, body, title) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
+// `gap` is empty space under the card, so cards that sit side by side or stack
+// on a phone don't touch: GitHub removes margins from the README.
+function card(t, width, height, body, title, gap = 0) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height + gap}" viewBox="0 0 ${width} ${height + gap}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
 <style>
   text { font-family: ${MONO}; }
@@ -50,6 +52,15 @@ function card(t, width, height, body, title) {
   .accent { fill: ${t.accent}; } .accent2 { fill: ${t.accent2}; } .good { fill: ${t.good}; }
   @keyframes in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
   .row { animation: in .5s ease-out both; }
+  @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+  @keyframes shine { 0%, 12%, 100% { opacity: 1; } 5% { opacity: .35; } }
+  @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  .twinkle { animation: twinkle 4s ease-in-out infinite; }
+  .shine { animation: shine 7s linear infinite; }
+  .caret { animation: caret 1.1s linear infinite; }
+  .blink { animation: blink 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
 ${body}
@@ -76,10 +87,9 @@ function wordmark(t, word, x0, y0, px) {
         if (on !== '1') return;
         const x = x0 + (col + c) * px;
         const y = y0 + r * px;
-        const delay = ((col + c) * 0.06 + r * 0.03).toFixed(2);
         const fill = (col + c + r) % 5 === 0 ? t.accent2 : t.accent;
         cells.push(
-          `<rect x="${x}" y="${y}" width="${px - 2}" height="${px - 2}" rx="1.5" fill="${fill}" style="animation: in .6s ease-out ${delay}s both"/>`
+          `<rect x="${x}" y="${y}" width="${px - 2}" height="${px - 2}" rx="1.5" fill="${fill}" class="shine" style="animation-delay:${(2 + (col + c) * 0.05 + r * 0.05).toFixed(2)}s"/>`
         );
       })
     );
@@ -93,27 +103,141 @@ function wordmark(t, word, x0, y0, px) {
   return dots.join('') + cells.join('');
 }
 
+const TITLE = 'Pushkar Jha, CS student and Android, iOS and embedded systems developer';
+const LINES = [
+  ['role', 'CS Student · Android, iOS &amp; Embedded Developer'],
+  ['now', 'Intern @ Skyjumper'],
+  ['stack', 'Java · Kotlin · Swift · C++ · TypeScript · ESP32'],
+  ['portfolio', 'sylk.monster'],
+];
+
+// The portfolio opens by asking for moonshine or sunlight, so the dark card
+// gets a pixel moon and the light one a sun.
+function sky(t, cx, cy, px, stars) {
+  const dark = t === THEMES.dark;
+  const cells = [];
+  const at = (c, r, fill, extra = '') =>
+    cells.push(`<rect x="${cx + c * px}" y="${cy + r * px}" width="${px - 1}" height="${px - 1}" fill="${fill}"${extra}/>`);
+  for (let r = -5; r <= 5; r++)
+    for (let c = -5; c <= 5; c++) {
+      const d = Math.hypot(c, r);
+      if (dark) {
+        if (d < 5.3 && Math.hypot(c - 2.6, r + 1.6) > 4.4) at(c, r, d > 4.3 ? t.accent : t.accent2);
+      } else if (d < 3.4) at(c, r, d > 2.4 ? t.accent : t.accent2);
+      else if ((c === 0 || r === 0 || Math.abs(c) === Math.abs(r)) && d > 4.2 && d < 5.7)
+        at(c, r, t.accent2, ` class="twinkle" style="animation-delay:${((Math.abs(c) + r + 5) * 0.15).toFixed(2)}s"`);
+    }
+  const dots = stars.map(
+    ([x, y, s], i) =>
+      `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${i % 3 ? t.accent : t.accent2}" class="twinkle" style="animation-delay:${((i * 1.3) % 4).toFixed(1)}s"/>`
+  );
+  return dots.join('') + cells.join('');
+}
+
 function header(t) {
   const W = 1000;
   const H = 240;
-  const lines = [
-    ['role', 'CS Student · Android &amp; Embedded Systems Developer'],
-    ['now', 'Intern @ Skyjumper'],
-    ['stack', 'Java · Kotlin · C/C++ · Python · TypeScript · ESP32'],
-    ['portfolio', 'sylk.monster'],
-  ];
   const x = 404;
-  const rows = lines
-    .map(
-      ([k, v], i) => `<g class="row" style="animation-delay:${0.4 + i * 0.12}s">
-  <text x="${x}" y="${120 + i * 28}" font-size="15"><tspan class="accent" font-weight="700">${k.padEnd(10, ' ').replace(/ /g, '&#160;')}</tspan><tspan class="faint">:: </tspan><tspan class="${k === 'portfolio' ? 'accent2' : 'ink'}">${v}</tspan></text>
+  const rows = LINES.map(
+    ([k, v], i) => `<g class="row" style="animation-delay:${0.2 + i * 0.12}s">
+  <text x="${x}" y="${120 + i * 28}" font-size="15"><tspan class="accent" font-weight="700">${k.padEnd(10, ' ').replace(/ /g, '&#160;')}</tspan><tspan class="faint">:: </tspan><tspan class="${k === 'portfolio' ? 'accent2' : 'ink'}">${v}</tspan>${k === 'portfolio' ? '<tspan class="accent2 caret">&#160;▍</tspan>' : ''}</text>
 </g>`
-    )
-    .join('\n');
-  const body = `${wordmark(t, 'SYLK', 42, 72, 14)}
+  ).join('\n');
+  const stars = [[690, 34, 4], [742, 62, 3], [782, 28, 3], [828, 66, 4], [868, 30, 3], [972, 40, 4], [962, 96, 3], [980, 150, 3], [930, 206, 4], [790, 214, 3], [860, 184, 3], [24, 28, 3], [376, 30, 4], [30, 212, 4], [214, 216, 3], [382, 208, 3]];
+  const body = `${sky(t, 912, 58, 7, stars)}
+${wordmark(t, 'SYLK', 42, 72, 14)}
 <text x="${x}" y="72" font-size="22" font-weight="700" class="ink row">Pushkar Jha <tspan class="muted" font-size="15" font-weight="400">@${LOGIN}</tspan></text>
 ${rows}`;
-  return card(t, W, H, body, 'Pushkar Jha, CS student and Android and embedded systems developer');
+  return card(t, W, H, body, TITLE);
+}
+
+/** The same card stacked, so its text stays readable on a phone. */
+function headerPhone(t) {
+  const W = 420;
+  const H = 330;
+  const rows = LINES.map(
+    ([k, v], i) => `<text x="18" y="${226 + i * 25}" font-size="11.5" class="row" style="animation-delay:${0.2 + i * 0.12}s"><tspan class="accent" font-weight="700">${k === 'portfolio' ? 'site' : k}</tspan><tspan x="66" class="${k === 'portfolio' ? 'accent2' : 'ink'}">${v}</tspan></text>`
+  ).join('\n');
+  const stars = [[300, 30, 3], [334, 74, 3], [396, 104, 3], [18, 20, 3], [200, 24, 3], [320, 128, 4], [392, 160, 3], [270, 156, 3]];
+  const body = `${sky(t, 366, 46, 6, stars)}
+${wordmark(t, 'SYLK', 24, 46, 11)}
+<text x="18" y="184" font-size="20" font-weight="700" class="ink row">Pushkar Jha <tspan class="muted" font-size="13" font-weight="400">@${LOGIN}</tspan></text>
+${rows}`;
+  return card(t, W, H, body, TITLE);
+}
+
+/** A row of pixels between sections. */
+function divider(t) {
+  const cells = [];
+  for (let i = 0; i < 71; i++) {
+    const near = 1 - Math.abs(i - 35) / 36;
+    cells.push(
+      `<g opacity="${near.toFixed(2)}"><rect x="${4 + i * 14}" y="${i % 2 ? 4 : 10}" width="6" height="6" rx="1" fill="${i % 7 === 0 ? t.accent2 : t.accent}" class="twinkle" style="animation-delay:${(i * 0.09).toFixed(2)}s"/></g>`
+    );
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="20" viewBox="0 0 1000 20" aria-hidden="true">
+<style>
+  @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+</style>
+${cells.join('')}
+</svg>
+`;
+}
+
+// ── Project cards ─────────────────────────────────────────────────────────
+
+// Icons: # accent, o warm, i ink, d faint, 1-3 warm and twinkling in turn.
+const PROJECTS = [
+  {
+    file: 'halcam',
+    name: 'HalCam',
+    where: 'halcam.sylk.monster',
+    text: ['Turns an Android phone or', 'iPhone into a 2000s digicam.', 'Film looks live in the', 'viewfinder, works offline.'],
+    stack: 'TypeScript · WebGL2 · Java · Swift',
+    icon: ['..####........', '.############.', '.#dd######11#.', '.####iiii####.', '.###iddddi###.', '.###idoodi###.', '.###idoodi###.', '.###iddddi###.', '.####iiii####.', '.############.'],
+  },
+  {
+    file: 'copify',
+    name: 'Copify',
+    where: 'copify.sylk.monster',
+    text: ['Move text, media and files', 'between devices with a short', 'code, end-to-end encrypted or', 'straight over your Wi-Fi.'],
+    stack: 'Next.js · Supabase · WebRTC',
+    icon: ['####......####', '#dd#......#dd#', '#dd#......#dd#', '#dd#......#dd#', '#dd#.1.2.3#dd#', '#dd#......#dd#', '#dd#......#dd#', '#dd#......#dd#', '#ii#......#ii#', '####......####'],
+  },
+  {
+    file: 'vision-aid',
+    name: 'Vision-Aid',
+    where: 'code ↗',
+    text: ['A wearable for visually', 'impaired people: it sees what', 'is around you, says it aloud', 'and can send an SOS.'],
+    stack: 'ESP32 · C++ · Kotlin · YOLO',
+    blink: true,
+    icon: ['..............', '....######....', '..##iiiiii##..', '.#iii####iii#.', '#iii##oo##iii#', '#iii##oo##iii#', '.#iii####iii#.', '..##iiiiii##..', '....######....', '..............'],
+  },
+];
+
+// Three of these fit in one row of the profile page.
+function project(t, p) {
+  const W = 264;
+  const H = 204;
+  const fills = { '#': t.accent, o: t.accent2, i: t.ink, d: t.faint };
+  const px = 4;
+  const icon = p.icon
+    .flatMap((row, y) =>
+      [...row].map((ch, x) => {
+        if (ch === '.') return '';
+        const n = Number(ch);
+        return `<rect x="${W - 20 - 14 * px + x * px}" y="${22 + y * px}" width="${px - 0.5}" height="${px - 0.5}" fill="${fills[ch] ?? t.accent2}"${n ? ` class="twinkle" style="animation-delay:${n * 0.5}s;animation-duration:2.4s"` : ''}/>`;
+      })
+    )
+    .join('');
+  const body = `<g${p.blink ? ' class="blink"' : ''}>${icon}</g>
+<text x="20" y="42" font-size="19" font-weight="700" class="ink">${p.name}</text>
+<text x="20" y="62" font-size="12" class="accent2">${p.where}</text>
+${p.text.map((line, i) => `<text x="20" y="${96 + i * 18}" font-size="12" class="muted">${esc(line)}</text>`).join('\n')}
+<text x="20" y="182" font-size="11" class="accent">${esc(p.stack)}</text>`;
+  return card(t, W, H, body, `${p.name}: ${p.text.join(' ')}`, 8);
 }
 
 // ── GitHub data ───────────────────────────────────────────────────────────
@@ -231,7 +355,7 @@ function telemetry(t, s) {
 ${rows}
 <text x="24" y="218" font-size="11" class="muted">28-day pulse</text>
 ${pulse}`;
-  return card(t, W, H, body, 'GitHub activity for the last year');
+  return card(t, W, H, body, 'GitHub activity for the last year', 10);
 }
 
 function languages(t, s) {
@@ -258,7 +382,7 @@ function languages(t, s) {
 <rect x="24" y="48" width="${W - 48}" height="1" fill="${t.border}"/>
 ${rows}
 <text x="${W - 24}" y="240" font-size="11" text-anchor="end" class="muted">synced ${stamp()}</text>`;
-  return card(t, W, H, body, 'Top languages across public repositories');
+  return card(t, W, H, body, 'Top languages across public repositories', 10);
 }
 
 // ── Write ─────────────────────────────────────────────────────────────────
@@ -266,7 +390,12 @@ ${rows}
 mkdirSync(OUT, { recursive: true });
 const write = (name, svg) => writeFileSync(new URL(name, OUT), svg);
 
-for (const [mode, t] of Object.entries(THEMES)) write(`header-${mode}.svg`, header(t));
+for (const [mode, t] of Object.entries(THEMES)) {
+  write(`header-${mode}.svg`, header(t));
+  write(`header-phone-${mode}.svg`, headerPhone(t));
+  write(`divider-${mode}.svg`, divider(t));
+  for (const p of PROJECTS) write(`project-${p.file}-${mode}.svg`, project(t, p));
+}
 
 const stats = await loadStats();
 for (const [mode, t] of Object.entries(THEMES)) {

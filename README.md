@@ -1,68 +1,91 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=202612260951">
-  <img alt="Pushkar Jha, CS student and Android and embedded systems developer" src="assets/header-light.svg?v=202612260951" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/header-phone-dark.svg?v=202612261028">
+  <source media="(max-width: 640px)" srcset="assets/header-phone-light.svg?v=202612261028">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=202612261028">
+  <img alt="Pushkar Jha, CS student and Android, iOS and embedded systems developer" src="assets/header-light.svg?v=202612261028" width="100%">
 </picture>
 
 ### About
 
-I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GGSIPU who likes building where hardware meets software: **Android apps that talk to ESP32 boards**, real-time sensor pipelines, and **clean, fast web tools**.
+I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GGSIPU who likes building where hardware meets software: **Android and iPhone apps**, ESP32 boards that talk to them, and **clean, fast web tools**.
 
-- **Building:** [Copify](https://copify.sylk.monster), a way to move text, media &amp; files between devices with a short code, or straight over your Wi-Fi.
+- **Working:** embedded systems, Android and iOS development intern at Skyjumper.
+- **Building:** [HalCam](https://halcam.sylk.monster), a camera app that turns your phone into a 2000s digicam, and [Copify](https://copify.sylk.monster), a way to move text, media &amp; files between devices with a short code.
 - **Off the clock:** sketching ideas that don't make sense yet, games, tweaking my gear, and OK Computer on repeat.
 
----
-
-### Telemetry
-
-<p>
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=202612260951">
-    <img alt="GitHub activity for the last year" src="assets/telemetry-light.svg?v=202612260951" width="49%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=202612260951">
-    <img alt="Top languages across public repositories" src="assets/languages-light.svg?v=202612260951" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg?v=202612261028">
+    <img alt="" src="assets/divider-light.svg?v=202612261028" width="100%">
   </picture>
 </p>
 
-<details>
-<summary>Contribution snake</summary>
-<br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=202612260951">
-  <img alt="Contribution graph eaten by a snake" src="assets/snake-light.svg?v=202612260951" width="100%">
-</picture>
-</details>
-
----
-
 ### Selected Builds
 
-| Project | Stack | What it is |
-|---|---|---|
-| [**Copify**](https://github.com/entr0py-y/copify) | `Next.js` `Supabase` `WebRTC` | Instant text, media &amp; file transfer between devices with short codes, end-to-end encryption and a direct Wi-Fi bridge. Live at [copify.sylk.monster](https://copify.sylk.monster) |
-| [**Vision-Aid**](https://github.com/entr0py-y/VisionAI) · [app](https://github.com/entr0py-y/VisionAIApp) | `ESP32` `C++` `Kotlin` `YOLO` | Wearable assistive system for visually impaired people: ESP32 sensors, real-time object detection, SOS alerts and voice feedback |
-| [**Encrypt-Plus**](https://github.com/entr0py-y/EncryptPlus) | `Go` `Python` `TypeScript` | Cryptographic discovery &amp; quantum-readiness analyzer for codebases, built for Smart India Hackathon 2026 (NTRO) |
-| [**Wright**](https://github.com/entr0py-y/Wright) | `ESP32` `C++` `JavaScript` | Smart weighing machine that streams live weight and height to a web dashboard |
-| [**AuditMind**](https://github.com/entr0py-y/AuditMind) | `TypeScript` `AI` | Governance, risk &amp; compliance platform with persistent audit memory and deterministic gap detection |
+<p align="center">
+  <a href="https://halcam.sylk.monster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-halcam-dark.svg?v=202612261028"><img alt="HalCam, a 2000s digicam app for Android and iPhone" src="assets/project-halcam-light.svg?v=202612261028" width="264"></picture></a>
+  <a href="https://copify.sylk.monster"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-copify-dark.svg?v=202612261028"><img alt="Copify, text and file transfer with a short code" src="assets/project-copify-light.svg?v=202612261028" width="264"></picture></a>
+  <a href="https://github.com/entr0py-y/VisionAI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-vision-aid-dark.svg?v=202612261028"><img alt="Vision-Aid, a wearable for visually impaired people" src="assets/project-vision-aid-light.svg?v=202612261028" width="264"></picture></a>
+</p>
 
----
+<p align="center">
+  Code:
+  <a href="https://github.com/entr0py-y/HalCam">HalCam</a> ·
+  <a href="https://github.com/entr0py-y/copify">Copify</a> ·
+  <a href="https://github.com/entr0py-y/VisionAI">Vision-Aid</a> (<a href="https://github.com/entr0py-y/VisionAIApp">app</a>)
+</p>
 
-<p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg?v=202612261028">
+    <img alt="" src="assets/divider-light.svg?v=202612261028" width="100%">
+  </picture>
+</p>
+
+### Telemetry
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=202612261028">
+    <img alt="GitHub activity for the last year" src="assets/telemetry-light.svg?v=202612261028" width="400">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=202612261028">
+    <img alt="Top languages across public repositories" src="assets/languages-light.svg?v=202612261028" width="400">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg?v=202612261028">
+    <img alt="Contribution graph eaten by a snake" src="assets/snake-light.svg?v=202612261028" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg?v=202612261028">
+    <img alt="" src="assets/divider-light.svg?v=202612261028" width="100%">
+  </picture>
+</p>
+
+<p align="center">
   <img alt="Java" src="https://img.shields.io/badge/Java-131117?style=flat-square&logo=openjdk&logoColor=9c87d0">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-131117?style=flat-square&logo=kotlin&logoColor=9c87d0">
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-131117?style=flat-square&logo=swift&logoColor=9c87d0">
   <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-131117?style=flat-square&logo=cplusplus&logoColor=9c87d0">
   <img alt="Python" src="https://img.shields.io/badge/Python-131117?style=flat-square&logo=python&logoColor=9c87d0">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-131117?style=flat-square&logo=typescript&logoColor=9c87d0">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-131117?style=flat-square&logo=nextdotjs&logoColor=9c87d0">
   <img alt="React" src="https://img.shields.io/badge/React-131117?style=flat-square&logo=react&logoColor=9c87d0">
   <img alt="Android" src="https://img.shields.io/badge/Android-131117?style=flat-square&logo=android&logoColor=9c87d0">
+  <img alt="iOS" src="https://img.shields.io/badge/iOS-131117?style=flat-square&logo=apple&logoColor=9c87d0">
   <img alt="ESP32" src="https://img.shields.io/badge/ESP32-131117?style=flat-square&logo=espressif&logoColor=9c87d0">
   <img alt="Arduino" src="https://img.shields.io/badge/Arduino-131117?style=flat-square&logo=arduino&logoColor=9c87d0">
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-131117?style=flat-square&logo=supabase&logoColor=9c87d0">
 </p>
 
-<p>
+<p align="center">
   <a href="https://sylk.monster"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-sylk.monster-6f5ba6?style=flat-square&labelColor=131117"></a>
   <a href="https://sylk.monster/PushkarJhaResume.pdf"><img alt="Resume" src="https://img.shields.io/badge/Resume-PDF-6f5ba6?style=flat-square&labelColor=131117"></a>
   <a href="https://linkedin.com/in/pushk4rjha"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-pushk4rjha-6f5ba6?style=flat-square&logo=linkedin&logoColor=e8c3a5&labelColor=131117"></a>
