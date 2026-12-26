@@ -7,7 +7,7 @@
 
 ### About
 
-I'm **Pushkar**, a second-year **Computer Science (Data Science)** student at GGSIPU who likes building where hardware meets software: **Android and iPhone apps**, ESP32 boards that talk to them, and **clean, fast web tools**.
+I'm **Pushkar**, and I like building where hardware meets software: **Android and iPhone apps**, ESP32 boards that talk to them, and **clean, fast web tools**.
 
 - **Working:** embedded systems, Android and iOS development intern at Skyjumper.
 - **Building:** [HalCam](https://halcam.sylk.monster), a camera app that turns your phone into a 2000s digicam, and [Copify](https://copify.sylk.monster), a way to move text, media &amp; files between devices with a short code.
