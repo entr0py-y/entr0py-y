@@ -103,11 +103,11 @@ function wordmark(t, word, x0, y0, px) {
   return dots.join('') + cells.join('');
 }
 
-const TITLE = 'Pushkar Jha, CS student and Android, iOS and embedded systems developer';
+const TITLE = 'Pushkar Jha, CS student and Android, iOS and web developer';
 const LINES = [
-  ['role', 'CS Student · Android, iOS &amp; Embedded Developer'],
+  ['role', 'CS Student · Android, iOS &amp; Web Developer'],
   ['now', 'Intern @ Skyjumper'],
-  ['stack', 'Java · Kotlin · Swift · C++ · TypeScript · ESP32'],
+  ['stack', 'Kotlin · Swift · Java · TypeScript · Next.js'],
   ['portfolio', 'sylk.monster'],
 ];
 
@@ -211,7 +211,7 @@ const PROJECTS = [
     name: 'Vision-Aid',
     where: 'code ↗',
     text: ['A wearable for visually', 'impaired people: it sees what', 'is around you, says it aloud', 'and can send an SOS.'],
-    stack: 'ESP32 · C++ · Kotlin · YOLO',
+    stack: 'Kotlin · YOLO · ESP32 · C++',
     blink: true,
     icon: ['..............', '....######....', '..##iiiiii##..', '.#iii####iii#.', '#iii##oo##iii#', '#iii##oo##iii#', '.#iii####iii#.', '..##iiiiii##..', '....######....', '..............'],
   },
